@@ -1,2 +1,2 @@
+* text=auto
 data/processed/oos_predictions.csv filter=lfs diff=lfs merge=lfs -text
-

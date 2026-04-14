@@ -1,6 +1,16 @@
 # QF600 Asset Pricing Project
 
-This repository packages a past QF600 course project into a GitHub-friendly layout. The reproducible workflow now lives in a structured Python package plus thin entry scripts, while the notebook layer has been reduced to a single results-reference notebook. Raw licensed datasets are kept out of version control and outputs are organized into predictable folders.
+This repository packages a QF600 asset-pricing course project into a public, GitHub-ready research repo. It combines a structured Python pipeline, reproducible scripts, and a lightweight reference notebook for reviewing saved results without rerunning the full workflow.
+
+The project focuses on a machine-learning asset-pricing workflow built on CRSP / Compustat style inputs: data merging, signal construction, rolling LightGBM prediction, portfolio sorting, and post-hoc performance analysis.
+
+## Highlights
+
+- Structured package layout under `qf600/` instead of notebook-only logic
+- Thin command-line scripts for the full end-to-end pipeline
+- Public-safe repo layout: licensed raw data and oversized interim files are excluded from Git
+- Saved result tables and figures included for quick review
+- Git LFS configured for the reusable out-of-sample prediction file
 
 ## Project workflow
 
@@ -13,6 +23,16 @@ The runnable pipeline is script-first:
 For browsing outputs without rerunning the pipeline, use:
 
 - [`notebooks/results_reference.ipynb`](notebooks/results_reference.ipynb)
+
+## What This Repo Contains
+
+- `qf600.merge_data`: raw dataset loading and CRSP/Compustat/CCM/Fama-French merging
+- `qf600.signal_engineering`: firm-characteristic signal construction and panel export
+- `qf600.feature_engineering`: training-panel cleanup and ML feature expansion
+- `qf600.modeling`: rolling LightGBM training and out-of-sample prediction
+- `qf600.portfolio`: decile portfolios, long-short series, and FSRR strategy logic
+- `qf600.reporting`: Sharpe summaries, FF5 regressions, and saved figures
+- `qf600.pipeline`: orchestration layer used by the scripts
 
 ## Repository layout
 
@@ -73,6 +93,12 @@ Optional GPU run:
 ```bash
 python scripts/03_train_evaluate.py --use-gpu
 ```
+
+Outputs will be written into:
+
+- `data/interim/` for large intermediate panels
+- `data/processed/` for reusable derived outputs
+- `results/tables/` and `results/figures/` for final review artifacts
 
 ### Option 2: pip
 
