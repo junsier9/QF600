@@ -1,0 +1,15 @@
+3）“ls_*_SMOOTH.csv”类：LS + 持有期平滑（12 期）
+
+这是把上面的 LS 做了12 期持有到期的平滑版，列仍是 LS 一条时间序列。
+
+ls_EW_SMOOTH.csv：等权 + 平滑 的 LS。
+
+ls_W_SMOOTH.csv：市值权重 + 平滑 的 LS。
+
+在你的输出里你还会看到：
+
+ls_EW.csv：等权、不平滑 的 LS（和 ls_monthly.csv 内容等价/别名）；
+
+上面两者常用于对比三种口径的 Sharpe：EW（基线）、EW_SMOOTH（稳定些）、W_SMOOTH（大盘视角）。
+
+用途：用来计算“更稳”的 Sharpe（你看到 EW_SMOOTH 和 W_SMOOTH 的 Sharpe 通常高于不平滑版本），也更接近论文里“持有多期、定期再平衡”的思路。

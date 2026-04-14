@@ -1,0 +1,12 @@
+ipykernel
+jupyterlab
+lightgbm
+matplotlib
+notebook
+numpy
+pandas
+scikit-learn
+seaborn
+statsmodels
+tqdm
+

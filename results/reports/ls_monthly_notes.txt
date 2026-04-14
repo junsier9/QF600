@@ -1,0 +1,11 @@
+2）“ls_monthly*”类：只保存LS（P10 – P1）时间序列
+
+这些是按月的长短组合超额收益时间序列，通常只有一列（或一列名为 LS）。
+
+ls_monthly.csv：等权（EW）、不平滑 的基线 LS。
+
+ls_monthly_vw.csv：市值加权（VW/W）、不平滑 的 LS。
+
+ls_monthly_nyse.csv：等权、NYSE 断点做分组边界（先在 NYSE 成分上用 qcut 定出 10 个分位阈值，再把全市场按这些阈值入组），更符合学术口径，能缓解微盘噪声。
+
+用途：直接算 Sharpe、做回测曲线、做 FF5(+Mom) α 回归时，通常取这一类（是否用 vw/nyse 看你要对齐的评估口径）。

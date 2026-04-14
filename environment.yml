@@ -1,0 +1,19 @@
+name: qf600
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - ipykernel
+  - notebook
+  - jupyterlab
+  - numpy
+  - pandas
+  - scikit-learn
+  - lightgbm
+  - matplotlib
+  - seaborn
+  - statsmodels
+  - tqdm
+

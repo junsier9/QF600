@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qf600-project"
+version = "0.1.0"
+description = "Structured, GitHub-ready QF600 asset-pricing course project."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "ipykernel",
+  "jupyterlab",
+  "lightgbm",
+  "matplotlib",
+  "notebook",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "seaborn",
+  "statsmodels",
+  "tqdm",
+]
+
+[tool.setuptools]
+packages = ["qf600"]
+
